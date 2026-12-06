@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KALK fx-570 Scientific Calculator</title>
+<style>
+:root{--bg:#08090d;--ink:#fff5fb;--muted:#d7a8c2;--accent:#72d7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 10%,#21111d,var(--bg) 65%);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 12px 40px}
+h1{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#f27fbd;font-weight:600;margin:0 0 18px}
+.calc{width:100%;max-width:316px;height:min(632px,calc((100vw - 24px)*2));display:flex;flex-direction:column;border-radius:38px 38px 48px 48px;padding:20px 18px 26px;position:relative;
+background:linear-gradient(145deg,#ff70bd 0%,#e82d91 30%,#bb176d 72%,#f04ca5 100%);
+box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.48),inset 0 -4px 8px rgba(71,0,35,.55),0 0 0 2px #600d3c}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.08em;color:#fff}
+.brand small{display:block;font-size:8px;letter-spacing:.2em;color:#ffe1f1;font-weight:600;margin-top:2px}
+.solar{width:132px;height:34px;border-radius:5px;border:2px solid #11131c;
+background:repeating-linear-gradient(90deg,transparent 0 21px,rgba(85,184,255,.42) 21px 22px),linear-gradient(180deg,#162d60,#071329 55%,#123c78);
+box-shadow:inset 0 0 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden}
+.solar::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 40%)}
+.model{font-size:10px;color:#ffe3f2;letter-spacing:.12em;margin:0 2px 8px;display:flex;justify-content:space-between}
+.lcd{background:linear-gradient(180deg,#061426,#0a2343);border-radius:8px;border:4px solid #11131a;padding:6px 10px 8px;height:112px;flex:0 0 112px;color:#8fe5ff;
+box-shadow:inset 0 3px 10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.3);font-family:"Courier New",monospace;display:flex;flex-direction:column;justify-content:space-between}
+.ind{display:flex;gap:10px;font-size:10px;font-weight:700;height:14px}
+.ind span{opacity:.15}.ind span.on{opacity:.9}.ind .t{margin-left:auto;opacity:.8}
+.ex{font-size:17px;text-align:left;overflow-x:auto;white-space:nowrap;direction:ltr;scrollbar-width:none;min-height:22px}
+.ex::-webkit-scrollbar{display:none}
+.res{font-size:30px;text-align:right;font-weight:700;overflow:hidden;white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,minmax(0,1fr));gap:20px 9px;margin-top:20px;flex:1;min-height:0}
+.k{position:relative;border:0;border-radius:8px 8px 11px 11px;height:100%;min-height:0;font:600 13px "Helvetica Neue",Arial,sans-serif;color:#fff;cursor:pointer;
+background:linear-gradient(180deg,#ff75bd,#d82b89);box-shadow:0 3px 0 #781044,0 5px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .05s,box-shadow .05s}
+.k:active{transform:translateY(3px);box-shadow:0 0 0 #0d0e10,inset 0 1px 0 rgba(255,255,255,.1)}
+.k .s{position:absolute;top:-14px;left:0;right:0;font-size:9px;color:var(--accent);font-weight:700;pointer-events:none}
+.k.n{background:linear-gradient(180deg,#fff,#dce5ef);color:#11141c;font-size:17px;box-shadow:0 3px 0 #8793a2,0 5px 6px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.k.n:active{box-shadow:0 0 0 #6e6e69}
+.k.o{background:linear-gradient(180deg,#343746,#11131d);font-size:17px;box-shadow:0 3px 0 #05060a,0 5px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)}
+.k.d{background:linear-gradient(180deg,#49caff,#167bbd);color:#061729;box-shadow:0 3px 0 #08446d,0 5px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.k.sh{background:linear-gradient(180deg,#343746,#11131d);color:#ffb6dc;box-shadow:0 3px 0 #05060a,0 5px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)}
+.k.sh.act{filter:brightness(1.25)}
+.k.eq{background:linear-gradient(180deg,#49caff,#167bbd);color:#061729;box-shadow:0 3px 0 #08446d,0 5px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);font-size:19px}
+.lock{position:fixed;inset:0;background:rgba(8,9,11,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.lock.show{display:flex}
+.card{max-width:380px;width:100%;background:#171019;border:1px solid #79204f;border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.card h2{margin:0 0 8px;font-size:22px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px}
+.price{font-size:40px;font-weight:800;margin:6px 0 2px}.price span{font-size:15px;color:var(--muted);font-weight:500}
+.sub{width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;background:var(--accent);color:#061729;cursor:pointer}
+.sub:hover{filter:brightness(1.08)}
+.note{font-size:12px;color:#ff9bcf;margin-top:12px;min-height:16px}
+.card.demo-mode{background:#f4f2ec;color:#23272b;border-color:#d5d0c5}
+.card.demo-mode h2{color:#23272b}
+.card.demo-mode p{color:#5b5a55}
+.card.demo-mode .sub{background:#30373d;color:#fff}
+.demo-card{display:flex;flex-direction:column;gap:16px;margin:18px 0;padding:18px;border:1px solid #a79870;border-radius:10px;background:linear-gradient(135deg,#353a3e,#1e2327 70%,#292d30);text-align:left;box-shadow:0 5px 12px rgba(0,0,0,.18)}
+.demo-card span{font-size:11px;letter-spacing:.15em;color:#d4c393;font-weight:700}
+.demo-card strong{font:600 14px "Courier New",monospace;letter-spacing:.08em;color:#f3f0e7}
+.demo-card small{font-size:10px;letter-spacing:.12em;color:#d4c393}
+.demo-code-label{display:block;margin:0 0 6px;text-align:left;font-size:12px;color:#42474b}
+.demo-code-input{width:100%;padding:12px;border:1px solid #aeb0ad;border-radius:6px;background:#fff;color:#23272b;font:600 16px "Courier New",monospace;letter-spacing:.12em}
+.demo-code-help{margin:6px 0 10px!important;text-align:left;font-size:11px!important;color:#5b5a55!important}
+.demo-code-error{min-height:16px;margin:0 0 10px;text-align:left;color:#8f2f25;font-size:12px}
+.trial{width:100%;max-width:316px;margin-top:18px;padding:12px 14px;border:1px solid #53404c;border-radius:12px;background:#141218;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.trial-top{display:flex;justify-content:space-between;align-items:center}
+.trial-top span{font-size:12px;color:var(--muted)}
+.trial-top strong{font:700 23px "Courier New",monospace;color:#f27fbd;font-variant-numeric:tabular-nums}
+.trial-track{height:7px;margin:9px 0 7px;border-radius:99px;background:#343039;overflow:hidden}
+.trial-track span{display:block;width:100%;height:100%;border-radius:inherit;background:#f27fbd;transition:width .5s linear,background-color .3s}
+.trial-note{font-size:11px;color:var(--muted)}
+.trial.warning .trial-top strong{color:#f2c56b}
+.trial.warning .trial-track span{background:#f2c56b}
+.trial.urgent .trial-top strong{color:#ff7777}
+.trial.urgent .trial-track span{background:#ff7777}
+@media (max-width:380px){.res{font-size:26px}}
+</style>
+</head>
+<body>
+<h1>Scientific Calculator</h1>
+<div class="calc" id="calc">
+  <div class="top">
+    <div class="brand">KALK<small>NATURAL DISPLAY</small></div>
+    <div class="solar" aria-label="Solar panel"></div>
+  </div>
+  <div class="model"><span>fx-570 SCIENTIFIC</span><span>2-WAY POWER</span></div>
+  <div class="lcd">
+    <div class="ind"><span id="iS">S</span><span id="iD">DEG</span><span id="iR">RAD</span><span class="t on" id="lcdTimer">2:00</span></div>
+    <div class="ex" id="ex"></div>
+    <div class="res" id="res">0</div>
+  </div>
+  <div class="keys" id="keys"></div>
+</div>
+<div class="trial" id="trialStatus">
+  <div class="trial-top"><span>Free trial ends in</span><strong id="tm" role="timer" aria-label="Time remaining">2:00</strong></div>
+  <div class="trial-track" id="trialProgressBar" role="progressbar" aria-label="Free trial time remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="120" aria-valuetext="2 minutes remaining"><span id="trialProgress"></span></div>
+  <div class="trial-note">Then R400 / month</div>
+</div>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true">
+  <div class="card">
+    <div id="trialCard">
+      <h2>Your free trial has ended</h2>
+      <p>Subscribe to keep using the KALK fx-570 scientific calculator.</p>
+      <div class="price">R400 <span>/ month</span></div>
+      <p>Cancel any time.</p>
+      <button class="sub" id="subBtn">Subscribe</button>
+      <div class="note" id="note"></div>
+    </div>
+    <div id="demoCheckout" hidden>
+      <h2>Demo checkout</h2>
+      <p>This is only a demo. No payment is processed, and the demo code is not saved.</p>
+      <div class="demo-card" aria-label="Fake demo payment card">
+        <span></span>
+        <strong>5643 6783 9834 1243</strong>
+        <small></small>
+      </div>
+      <label class="demo-code-label" for="demoCode">(18-digit card number)</label>
+      <input class="demo-code-input" id="demoCode" type="text" inputmode="numeric" maxlength="18" pattern="[0-9]{18}" autocomplete="off" aria-describedby="demoCodeHelp demoCodeError">
+      <p class="demo-code-help" id="demoCodeHelp">18 digits. This code is cleared after verification.</p>
+      <div class="demo-code-error" id="demoCodeError" aria-live="polite"></div>
+      <button class="sub" id="demoComplete">Complete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHECKOUT_URL = ""; // paste your payment link (e.g. PayFast / Stripe) here
+const TRIAL = 120; // seconds
+const SK = "kalk_trial_start_2m";
+
+let shift = false, deg = true, expr = "", ans = 0, justEval = false, locked = false, demoUnlocked = false, audioContext;
+
+/* key layout: [label, shiftLabel, insert, shiftInsert, class] */
+const L = [
+ ["SHIFT","","SHIFT","","sh"],["DEG","RAD","DRG","","o"],["x²","x³","²","³",""],["xʸ","","^","",""],["√","∛","√(","∛(",""],
+ ["sin","sin⁻¹","sin(","sin⁻¹(",""],["cos","cos⁻¹","cos(","cos⁻¹(",""],["tan","tan⁻¹","tan(","tan⁻¹(",""],["log","10ˣ","log(","10^(",""],["ln","eˣ","ln(","e^(",""],
+ ["(","","(","",""],[")","","",")",""],["π","","π","",""],["e","","e","",""],["x!","","!","",""],
+ ["7","","7","","n"],["8","","8","","n"],["9","","9","","n"],["DEL","","DEL","","d"],["AC","","AC","","d"],
+ ["4","","4","","n"],["5","","5","","n"],["6","","6","","n"],["×","","×","","o"],["÷","","÷","","o"],
+ ["1","","1","","n"],["2","","2","","n"],["3","","3","","n"],["+","","+","","o"],["−","","−","","o"],
+ ["0","","0","","n"],[".","",".","","n"],["EXP","","E","","n"],["Ans","","Ans","","n"],["=","","=","","eq"]
+];
+const keysEl = document.getElementById("keys");
+L.forEach(k=>{
+  const b = document.createElement("button");
+  b.className = "k " + k[4]; b.type = "button";
+  b.innerHTML = (k[1] ? '<span class="s">'+k[1]+'</span>' : "") + k[0];
+  b.onclick = () => press(k[2], k[3]);
+  if (k[2]==="SHIFT") b.id = "shiftKey";
+  keysEl.appendChild(b);
+});
+L[18]; // (no-op, layout reference)
+// fix: ")" key has no shifted action
+L.forEach((k,i)=>{ if(k[0]===")") keysEl.children[i].onclick = () => press(")",")"); });
+L.forEach((k,i)=>{ if(k[0]==="(") keysEl.children[i].onclick = () => press("(","("); });
+
+const exEl = document.getElementById("ex"), resEl = document.getElementById("res");
+
+function playClick(){
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  audioContext ||= new AudioContextClass();
+  if (audioContext.state === "suspended") audioContext.resume();
+  const duration = 0.02, now = audioContext.currentTime;
+  const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i=0; i<samples.length; i++) samples[i] = (Math.random()*2-1) * (1-i/samples.length);
+  const source = audioContext.createBufferSource(), filter = audioContext.createBiquadFilter(), gain = audioContext.createGain();
+  source.buffer = buffer; filter.type = "highpass"; filter.frequency.value = 900;
+  gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.001, now+duration);
+  source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+  source.start(now);
+}
+
+function press(a, s){
+  if (locked) return;
+  playClick();
+  let v = a;
+  if (a === "SHIFT"){ shift = !shift; draw(); return; }
+  if (shift && s){ v = s; }
+  if (a === "DRG"){ deg = !deg; shift = false; draw(); return; }
+  shift = false;
+  if (v === "AC"){ expr = ""; justEval = false; resEl.textContent = "0"; draw(); return; }
+  if (v === "DEL"){
+    if (justEval){ expr = ""; justEval = false; }
+    else expr = expr.replace(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|∛\(|Ans|.)$/u, "");
+    draw(); return;
+  }
+  if (v === "="){ calc(); return; }
+  const isOp = /^[×÷−+^²³!]$/.test(v);
+  if (justEval){ expr = isOp ? "Ans" : ""; justEval = false; }
+  expr += v; draw();
+}
+
+function calc(){
+  if (!expr) return;
+  try{
+    const r = evaluate(expr);
+    if (!isFinite(r) || isNaN(r)) throw 0;
+    ans = r; resEl.textContent = fmt(r); justEval = true;
+  }catch(e){ resEl.textContent = "Math ERROR"; justEval = true; ans = 0; }
+  draw(true);
+}
+function fmt(x){
+  if (x === 0) return "0";
+  const a = Math.abs(x);
+  if (a >= 1e10 || a < 1e-9){
+    const [m, e] = x.toExponential(9).split("e");
+    return (+m).toString() + "×10" + (e[0]==="+" ? "" : "") + toSup(+e);
+  }
+  return String(+x.toPrecision(10));
+}
+function toSup(n){ return String(n).replace(/-/g,"⁻").replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]); }
+
+function draw(keep){
+  exEl.textContent = expr; exEl.scrollLeft = exEl.scrollWidth;
+  if (!keep && !justEval && expr === "") resEl.textContent = resEl.textContent === "Math ERROR" ? "0" : resEl.textContent;
+  document.getElementById("iS").classList.toggle("on", shift);
+  document.getElementById("iD").classList.toggle("on", deg);
+  document.getElementById("iR").classList.toggle("on", !deg);
+  document.getElementById("shiftKey").classList.toggle("act", shift);
+  keysEl.children[1].firstChild.nodeType; 
+  keysEl.children[1].innerHTML = '<span class="s">RAD</span>' + (deg ? "DEG" : "RAD");
+}
+
+/* Safe expression parser (no eval) */
+function evaluate(src){
+  const s = src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-")
+    .replace(/sin⁻¹/g,"asin").replace(/cos⁻¹/g,"acos").replace(/tan⁻¹/g,"atan")
+    .replace(/√/g,"sqrt").replace(/∛/g,"cbrt").replace(/²/g,"^2").replace(/³/g,"^3");
+  const T = s.match(/\d*\.?\d+(?:E[+-]?\d+)?|\d+\.|asin|acos|atan|sin|cos|tan|log|ln|sqrt|cbrt|Ans|π|e|[+\-*\/^()!]/g) || [];
+  if (T.join("").length !== s.replace(/\s/g,"").length) throw 0;
+  let p = 0;
+  const peek = () => T[p], next = () => T[p++];
+  const isStart = t => t && (/^[\d.]/.test(t) || /^(asin|acos|atan|sin|cos|tan|log|ln|sqrt|cbrt|Ans|π|e|\()$/.test(t));
+  const toR = x => deg ? x*Math.PI/180 : x, fromR = x => deg ? x*180/Math.PI : x;
+  const F = {sin:x=>Math.sin(toR(x)),cos:x=>Math.cos(toR(x)),tan:x=>{ if(deg && Math.abs(x%180)===90) throw 0; return Math.tan(toR(x)); },
+    asin:x=>fromR(Math.asin(x)),acos:x=>fromR(Math.acos(x)),atan:x=>fromR(Math.atan(x)),
+    log:Math.log10,ln:Math.log,sqrt:Math.sqrt,cbrt:Math.cbrt};
+  function expr_(){ let v = term(); while (peek()==="+"||peek()==="-"){ const o=next(), r=term(); v = o==="+"? v+r : v-r; } return v; }
+  function term(){ let v = unary();
+    for(;;){ const t = peek();
+      if (t==="*"||t==="/"){ next(); const r = unary(); if (t==="/" && r===0) throw 0; v = t==="*"? v*r : v/r; }
+      else if (isStart(t)){ v *= unary(); } else break; }
+    return v; }
+  function unary(){ if (peek()==="-"){ next(); return -unary(); } if (peek()==="+"){ next(); return unary(); } return pow(); }
+  function pow(){ let b = post(); if (peek()==="^"){ next(); return Math.pow(b, unary()); } return b; }
+  function post(){ let v = prim(); while (peek()==="!"){ next(); v = fact(v); } return v; }
+  function fact(n){ if (n<0 || n>170 || Math.floor(n)!==n) throw 0; let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
+  function prim(){ const t = next();
+    if (t===undefined) throw 0;
+    if (/^[\d.]/.test(t)) return parseFloat(t);
+    if (t==="π") return Math.PI; if (t==="e") return Math.E; if (t==="Ans") return ans;
+    if (t==="("){ const v = expr_(); if (peek()===")") next(); return v; }
+    if (F[t]){ if (next()!=="(") throw 0; const v = expr_(); if (peek()===")") next(); return F[t](v); }
+    throw 0; }
+  const r = expr_(); if (p < T.length) throw 0; return r;
+}
+
+/* Keyboard */
+document.addEventListener("keydown", e=>{
+  const m = {"*":"×","/":"÷","-":"−","+":"+",".":".","(":"(",")":")","^":"^","!":"!"};
+  if (/^\d$/.test(e.key)) press(e.key);
+  else if (m[e.key]) press(m[e.key]);
+  else if (e.key==="Enter"||e.key==="="){ e.preventDefault(); press("="); }
+  else if (e.key==="Backspace") press("DEL");
+  else if (e.key==="Escape") press("AC");
+});
+
+/* Trial timer */
+function getStart(){
+  let t = NaN;
+  try{ t = parseInt(localStorage.getItem(SK),10); }catch(e){}
+  if (!t){ t = Date.now(); try{ localStorage.setItem(SK, String(t)); }catch(e){} }
+  return t;
+}
+const startedAt = getStart();
+function tick(){
+  const left = Math.max(0, TRIAL - Math.floor((Date.now() - startedAt)/1000));
+  const m = Math.floor(left/60), sec = String(left%60).padStart(2,"0");
+  document.getElementById("tm").textContent = m + ":" + sec;
+  document.getElementById("lcdTimer").textContent = m + ":" + sec;
+  document.getElementById("trialProgress").style.width = (left/TRIAL*100) + "%";
+  const progressBar = document.getElementById("trialProgressBar");
+  progressBar.setAttribute("aria-valuenow", String(left));
+  progressBar.setAttribute("aria-valuetext", m + ":" + sec + " remaining");
+  const trialStatus = document.getElementById("trialStatus");
+  trialStatus.classList.toggle("warning", left <= 30 && left > 10);
+  trialStatus.classList.toggle("urgent", left <= 10);
+  if (left <= 0 && !locked && !demoUnlocked){ locked = true; document.getElementById("lock").classList.add("show"); }
+}
+setInterval(tick, 1000); tick(); draw();
+
+document.getElementById("subBtn").onclick = () => {
+  if (CHECKOUT_URL) location.href = CHECKOUT_URL;
+  else {
+    document.getElementById("trialCard").hidden = true;
+    document.getElementById("demoCheckout").hidden = false;
+    document.querySelector("#lock .card").classList.add("demo-mode");
+  }
+};
+const demoCodeInput = document.getElementById("demoCode");
+demoCodeInput.addEventListener("input", () => {
+  demoCodeInput.value = demoCodeInput.value.replace(/\D/g, "").slice(0, 18);
+  document.getElementById("demoCodeError").textContent = "";
+});
+document.getElementById("demoComplete").onclick = () => {
+  if (!/^\d{18}$/.test(demoCodeInput.value)){
+    document.getElementById("demoCodeError").textContent = "Enter exactly 18 digits to continue.";
+    demoCodeInput.focus();
+    return;
+  }
+  demoCodeInput.value = "";
+  demoUnlocked = true;
+  locked = false;
+  document.getElementById("lock").classList.remove("show");
+};
+</script>
+</body>
+</html>
